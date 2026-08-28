@@ -32,7 +32,7 @@ import {
   renderWelcomeEmail,
 } from "#/features/email/lib/templates";
 
-const selectClientColumns = {
+const baseClientColumns = {
   id: clients.id,
   name: clients.name,
   email: clients.email,
@@ -40,6 +40,10 @@ const selectClientColumns = {
   address: clients.address,
   createdAt: clients.createdAt,
   updatedAt: clients.updatedAt,
+};
+
+const selectClientColumns = {
+  ...baseClientColumns,
   bookingCount: sql<number>`(
     SELECT count(*)::int
     FROM ${tourAttendees}
@@ -116,21 +120,21 @@ export const createClient = createServerFn({ method: "POST" })
         .update(clients)
         .set(values)
         .where(eq(clients.id, softDeletedClient.id))
-        .returning(selectClientColumns);
+        .returning(baseClientColumns);
 
-      return restoredClient;
+      return fetchClientWithBookings(db, restoredClient.id);
     }
 
     const [createdClient] = await db
       .insert(clients)
       .values(values)
-      .returning(selectClientColumns);
+      .returning(baseClientColumns);
 
     await sendWelcomeEmail(createdClient).catch((error) => {
       console.error("[clients] Failed to send welcome email:", error);
     });
 
-    return createdClient;
+    return fetchClientWithBookings(db, createdClient.id);
   });
 
 export const sendClientEmailCampaign = createServerFn({ method: "POST" })
@@ -185,13 +189,13 @@ export const updateClient = createServerFn({ method: "POST" })
         updatedAt: new Date(),
       })
       .where(and(eq(clients.id, data.id), isNull(clients.deletedAt)))
-      .returning(selectClientColumns);
+      .returning(baseClientColumns);
 
     if (!updatedClient) {
       throw new Error("Client not found");
     }
 
-    return updatedClient;
+    return fetchClientWithBookings(db, updatedClient.id);
   });
 
 export const deleteClient = createServerFn({ method: "POST" })
@@ -208,6 +212,18 @@ export const deleteClient = createServerFn({ method: "POST" })
 async function getServerDb() {
   const { getDb } = await import("#/db/index.server");
   return getDb();
+}
+
+async function fetchClientWithBookings(
+  db: Awaited<ReturnType<typeof getServerDb>>,
+  id: number,
+) {
+  const [client] = await db
+    .select(selectClientColumns)
+    .from(clients)
+    .where(eq(clients.id, id))
+    .limit(1);
+  return client;
 }
 
 function buildClientWhere(searchValue: string) {
