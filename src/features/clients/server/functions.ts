@@ -11,6 +11,7 @@ import {
   isNull,
   or,
   sql,
+  ne,
 } from "drizzle-orm";
 import { z } from "zod";
 
@@ -104,37 +105,66 @@ export const createClient = createServerFn({ method: "POST" })
       deletedAt: null,
     };
 
-    const [softDeletedClient] = await db
-      .select({ id: clients.id })
-      .from(clients)
-      .where(
-        and(
-          isNotNull(clients.deletedAt),
-          or(eq(clients.email, values.email), eq(clients.phone, values.phone)),
-        ),
-      )
-      .limit(1);
+    try {
+      // Check if an active client already has this email or phone
+      const [existingActiveClient] = await db
+        .select({ id: clients.id })
+        .from(clients)
+        .where(
+          and(
+            isNull(clients.deletedAt),
+            or(
+              eq(clients.email, values.email),
+              eq(clients.phone, values.phone),
+            ),
+          ),
+        )
+        .limit(1);
 
-    if (softDeletedClient) {
-      const [restoredClient] = await db
-        .update(clients)
-        .set(values)
-        .where(eq(clients.id, softDeletedClient.id))
+      if (existingActiveClient) {
+        throw new Error(
+          "A client with this email or phone number already exists",
+        );
+      }
+
+      // Check for a soft-deleted client to restore
+      const [softDeletedClient] = await db
+        .select({ id: clients.id })
+        .from(clients)
+        .where(
+          and(
+            isNotNull(clients.deletedAt),
+            or(
+              eq(clients.email, values.email),
+              eq(clients.phone, values.phone),
+            ),
+          ),
+        )
+        .limit(1);
+
+      if (softDeletedClient) {
+        const [restoredClient] = await db
+          .update(clients)
+          .set(values)
+          .where(eq(clients.id, softDeletedClient.id))
+          .returning(baseClientColumns);
+
+        return fetchClientWithBookings(db, restoredClient.id);
+      }
+
+      const [createdClient] = await db
+        .insert(clients)
+        .values(values)
         .returning(baseClientColumns);
 
-      return fetchClientWithBookings(db, restoredClient.id);
+      await sendWelcomeEmail(createdClient).catch((error) => {
+        console.error("[clients] Failed to send welcome email:", error);
+      });
+
+      return fetchClientWithBookings(db, createdClient.id);
+    } catch (error) {
+      throw new Error(extractDbErrorMessage(error));
     }
-
-    const [createdClient] = await db
-      .insert(clients)
-      .values(values)
-      .returning(baseClientColumns);
-
-    await sendWelcomeEmail(createdClient).catch((error) => {
-      console.error("[clients] Failed to send welcome email:", error);
-    });
-
-    return fetchClientWithBookings(db, createdClient.id);
   });
 
 export const sendClientEmailCampaign = createServerFn({ method: "POST" })
@@ -179,23 +209,49 @@ export const updateClient = createServerFn({ method: "POST" })
   .inputValidator(updateClientInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
-    const [updatedClient] = await db
-      .update(clients)
-      .set({
-        name: data.name.trim(),
-        email: data.email.trim().toLowerCase(),
-        phone: data.phone.trim(),
-        address: data.address?.trim() || null,
-        updatedAt: new Date(),
-      })
-      .where(and(eq(clients.id, data.id), isNull(clients.deletedAt)))
-      .returning(baseClientColumns);
+    const email = data.email.trim().toLowerCase();
+    const phone = data.phone.trim();
 
-    if (!updatedClient) {
-      throw new Error("Client not found");
+    try {
+      // Check if another active client already has this email or phone
+      const [existingActiveClient] = await db
+        .select({ id: clients.id })
+        .from(clients)
+        .where(
+          and(
+            isNull(clients.deletedAt),
+            ne(clients.id, data.id),
+            or(eq(clients.email, email), eq(clients.phone, phone)),
+          ),
+        )
+        .limit(1);
+
+      if (existingActiveClient) {
+        throw new Error(
+          "Another client with this email or phone number already exists",
+        );
+      }
+
+      const [updatedClient] = await db
+        .update(clients)
+        .set({
+          name: data.name.trim(),
+          email,
+          phone,
+          address: data.address?.trim() || null,
+          updatedAt: new Date(),
+        })
+        .where(and(eq(clients.id, data.id), isNull(clients.deletedAt)))
+        .returning(baseClientColumns);
+
+      if (!updatedClient) {
+        throw new Error("Client not found");
+      }
+
+      return fetchClientWithBookings(db, updatedClient.id);
+    } catch (error) {
+      throw new Error(extractDbErrorMessage(error));
     }
-
-    return fetchClientWithBookings(db, updatedClient.id);
   });
 
 export const deleteClient = createServerFn({ method: "POST" })
@@ -312,4 +368,14 @@ async function sendWelcomeEmail(client: { name: string; email: string }) {
 function normalizeText(value?: string | null) {
   const trimmed = value?.trim();
   return trimmed ? trimmed : null;
+}
+
+function extractDbErrorMessage(error: unknown): string {
+  if (error instanceof Error) {
+    if (error.cause instanceof Error) {
+      return error.cause.message;
+    }
+    return error.message;
+  }
+  return String(error);
 }
