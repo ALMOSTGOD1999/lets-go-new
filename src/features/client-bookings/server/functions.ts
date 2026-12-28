@@ -6,7 +6,7 @@ import { clients, receipts, tourAttendees, tours } from "#/db/schema";
 import { calculateAttendeeBilling } from "#/features/tour-attendees/lib/calculations";
 
 export const getClientById = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ id: z.number().int().positive() }))
+  .validator(z.object({ id: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [client] = await db
@@ -28,7 +28,7 @@ export const getClientById = createServerFn({ method: "GET" })
   });
 
 export const listClientBookings = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ clientId: z.number().int().positive() }))
+  .validator(z.object({ clientId: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const rows = await db
@@ -70,7 +70,7 @@ export const listClientBookings = createServerFn({ method: "GET" })
   });
 
 export const listAvailableToursForClient = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ clientId: z.number().int().positive() }))
+  .validator(z.object({ clientId: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const rows = await db

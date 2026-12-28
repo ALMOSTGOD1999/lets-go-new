@@ -32,7 +32,7 @@ export const listReminders = createServerFn({ method: "GET" }).handler(
 );
 
 export const listSyncReminders = createServerFn({ method: "GET" })
-  .inputValidator(syncSchema)
+  .validator(syncSchema)
   .handler(async ({ data }) => {
     await pruneOldSentReminders();
     const db = await getServerDb();
@@ -54,7 +54,7 @@ export const listSyncReminders = createServerFn({ method: "GET" })
   });
 
 export const createReminder = createServerFn({ method: "POST" })
-  .inputValidator(reminderFormSchema)
+  .validator(reminderFormSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [row] = await db
@@ -65,7 +65,7 @@ export const createReminder = createServerFn({ method: "POST" })
   });
 
 export const updateReminder = createServerFn({ method: "POST" })
-  .inputValidator(updateReminderSchema)
+  .validator(updateReminderSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const { id, ...values } = data;
@@ -86,7 +86,7 @@ export const updateReminder = createServerFn({ method: "POST" })
   });
 
 export const cancelReminder = createServerFn({ method: "POST" })
-  .inputValidator(idSchema)
+  .validator(idSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [row] = await db
@@ -103,7 +103,7 @@ export const cancelReminder = createServerFn({ method: "POST" })
   });
 
 export const markReminderSent = createServerFn({ method: "POST" })
-  .inputValidator(idSchema)
+  .validator(idSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [row] = await db
@@ -120,7 +120,7 @@ export const markReminderSent = createServerFn({ method: "POST" })
   });
 
 export const markReminderFailed = createServerFn({ method: "POST" })
-  .inputValidator(idSchema)
+  .validator(idSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db

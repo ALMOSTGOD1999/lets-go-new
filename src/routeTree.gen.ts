@@ -9,38 +9,78 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
-import { Route as AuthenticatedToursRouteImport } from './routes/_authenticated/tours'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
-import { Route as AuthenticatedRemindersRouteImport } from './routes/_authenticated/reminders'
-import { Route as AuthenticatedItinerariesRouteImport } from './routes/_authenticated/itineraries'
-import { Route as AuthenticatedClientsRouteImport } from './routes/_authenticated/clients'
-import { Route as errors503RouteImport } from './routes/(errors)/503'
-import { Route as errors500RouteImport } from './routes/(errors)/500'
-import { Route as errors429RouteImport } from './routes/(errors)/429'
-import { Route as errors404RouteImport } from './routes/(errors)/404'
-import { Route as errors403RouteImport } from './routes/(errors)/403'
-import { Route as errors401RouteImport } from './routes/(errors)/401'
-import { Route as errors400RouteImport } from './routes/(errors)/400'
+import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
-import { Route as ApiRemindersPushSubscriptionRouteImport } from './routes/api/reminders/push-subscription'
-import { Route as ApiRemindersPushRouteImport } from './routes/api/reminders/push'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as AuthenticatedToursTourIdRouteImport } from './routes/_authenticated/tours_.$tourId'
-import { Route as AuthenticatedErrorsErrorRouteImport } from './routes/_authenticated/errors/$error'
+import { Route as errors400RouteImport } from './routes/(errors)/400'
+import { Route as errors401RouteImport } from './routes/(errors)/401'
+import { Route as errors403RouteImport } from './routes/(errors)/403'
+import { Route as errors404RouteImport } from './routes/(errors)/404'
+import { Route as errors429RouteImport } from './routes/(errors)/429'
+import { Route as errors500RouteImport } from './routes/(errors)/500'
+import { Route as errors503RouteImport } from './routes/(errors)/503'
+import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedClientsRouteImport } from './routes/_authenticated/clients'
+import { Route as AuthenticatedItinerariesRouteImport } from './routes/_authenticated/itineraries'
+import { Route as AuthenticatedRemindersRouteImport } from './routes/_authenticated/reminders'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedToursRouteImport } from './routes/_authenticated/tours'
 import { Route as AuthenticatedClientsClientIdRouteImport } from './routes/_authenticated/clients_.$clientId'
-import { Route as AuthenticatedBookingsAttendeeIdVouchersRouteImport } from './routes/_authenticated/bookings_.$attendeeId.vouchers'
+import { Route as AuthenticatedErrorsErrorRouteImport } from './routes/_authenticated/errors/$error'
+import { Route as AuthenticatedToursTourIdRouteImport } from './routes/_authenticated/tours_.$tourId'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiRemindersPushRouteImport } from './routes/api/reminders/push'
+import { Route as ApiRemindersPushSubscriptionRouteImport } from './routes/api/reminders/push-subscription'
 import { Route as AuthenticatedBookingsAttendeeIdReceiptsRouteImport } from './routes/_authenticated/bookings_.$attendeeId.receipts'
+import { Route as AuthenticatedBookingsAttendeeIdVouchersRouteImport } from './routes/_authenticated/bookings_.$attendeeId.vouchers'
 
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OfflineRoute = OfflineRouteImport.update({
   id: '/offline',
   path: '/offline',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const authLoginRoute = authLoginRouteImport.update({
+  id: '/(auth)/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors400Route = errors400RouteImport.update({
+  id: '/(errors)/400',
+  path: '/400',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors401Route = errors401RouteImport.update({
+  id: '/(errors)/401',
+  path: '/401',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors403Route = errors403RouteImport.update({
+  id: '/(errors)/403',
+  path: '/403',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors404Route = errors404RouteImport.update({
+  id: '/(errors)/404',
+  path: '/404',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors429Route = errors429RouteImport.update({
+  id: '/(errors)/429',
+  path: '/429',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors500Route = errors500RouteImport.update({
+  id: '/(errors)/500',
+  path: '/500',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const errors503Route = errors503RouteImport.update({
+  id: '/(errors)/503',
+  path: '/503',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
@@ -48,19 +88,9 @@ const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedToursRoute = AuthenticatedToursRouteImport.update({
-  id: '/tours',
-  path: '/tours',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedRemindersRoute = AuthenticatedRemindersRouteImport.update({
-  id: '/reminders',
-  path: '/reminders',
+const AuthenticatedClientsRoute = AuthenticatedClientsRouteImport.update({
+  id: '/clients',
+  path: '/clients',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedItinerariesRoute =
@@ -69,71 +99,25 @@ const AuthenticatedItinerariesRoute =
     path: '/itineraries',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedClientsRoute = AuthenticatedClientsRouteImport.update({
-  id: '/clients',
-  path: '/clients',
+const AuthenticatedRemindersRoute = AuthenticatedRemindersRouteImport.update({
+  id: '/reminders',
+  path: '/reminders',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const errors503Route = errors503RouteImport.update({
-  id: '/(errors)/503',
-  path: '/503',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const errors500Route = errors500RouteImport.update({
-  id: '/(errors)/500',
-  path: '/500',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedToursRoute = AuthenticatedToursRouteImport.update({
+  id: '/tours',
+  path: '/tours',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const errors429Route = errors429RouteImport.update({
-  id: '/(errors)/429',
-  path: '/429',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors404Route = errors404RouteImport.update({
-  id: '/(errors)/404',
-  path: '/404',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors403Route = errors403RouteImport.update({
-  id: '/(errors)/403',
-  path: '/403',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors401Route = errors401RouteImport.update({
-  id: '/(errors)/401',
-  path: '/401',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const errors400Route = errors400RouteImport.update({
-  id: '/(errors)/400',
-  path: '/400',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authLoginRoute = authLoginRouteImport.update({
-  id: '/(auth)/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiRemindersPushSubscriptionRoute =
-  ApiRemindersPushSubscriptionRouteImport.update({
-    id: '/api/reminders/push-subscription',
-    path: '/api/reminders/push-subscription',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiRemindersPushRoute = ApiRemindersPushRouteImport.update({
-  id: '/api/reminders/push',
-  path: '/api/reminders/push',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedToursTourIdRoute =
-  AuthenticatedToursTourIdRouteImport.update({
-    id: '/tours_/$tourId',
-    path: '/tours/$tourId',
+const AuthenticatedClientsClientIdRoute =
+  AuthenticatedClientsClientIdRouteImport.update({
+    id: '/clients_/$clientId',
+    path: '/clients/$clientId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedErrorsErrorRoute =
@@ -142,22 +126,38 @@ const AuthenticatedErrorsErrorRoute =
     path: '/errors/$error',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedClientsClientIdRoute =
-  AuthenticatedClientsClientIdRouteImport.update({
-    id: '/clients_/$clientId',
-    path: '/clients/$clientId',
+const AuthenticatedToursTourIdRoute =
+  AuthenticatedToursTourIdRouteImport.update({
+    id: '/tours_/$tourId',
+    path: '/tours/$tourId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRemindersPushRoute = ApiRemindersPushRouteImport.update({
+  id: '/api/reminders/push',
+  path: '/api/reminders/push',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRemindersPushSubscriptionRoute =
+  ApiRemindersPushSubscriptionRouteImport.update({
+    id: '/api/reminders/push-subscription',
+    path: '/api/reminders/push-subscription',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedBookingsAttendeeIdReceiptsRoute =
+  AuthenticatedBookingsAttendeeIdReceiptsRouteImport.update({
+    id: '/bookings_/$attendeeId/receipts',
+    path: '/bookings/$attendeeId/receipts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedBookingsAttendeeIdVouchersRoute =
   AuthenticatedBookingsAttendeeIdVouchersRouteImport.update({
     id: '/bookings_/$attendeeId/vouchers',
     path: '/bookings/$attendeeId/vouchers',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedBookingsAttendeeIdReceiptsRoute =
-  AuthenticatedBookingsAttendeeIdReceiptsRouteImport.update({
-    id: '/bookings_/$attendeeId/receipts',
-    path: '/bookings/$attendeeId/receipts',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
@@ -335,13 +335,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/offline': {
-      id: '/offline'
-      path: '/offline'
-      fullPath: '/offline'
-      preLoaderRoute: typeof OfflineRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -349,95 +342,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/': {
-      id: '/_authenticated/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/tours': {
-      id: '/_authenticated/tours'
-      path: '/tours'
-      fullPath: '/tours'
-      preLoaderRoute: typeof AuthenticatedToursRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/reminders': {
-      id: '/_authenticated/reminders'
-      path: '/reminders'
-      fullPath: '/reminders'
-      preLoaderRoute: typeof AuthenticatedRemindersRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/itineraries': {
-      id: '/_authenticated/itineraries'
-      path: '/itineraries'
-      fullPath: '/itineraries'
-      preLoaderRoute: typeof AuthenticatedItinerariesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/clients': {
-      id: '/_authenticated/clients'
-      path: '/clients'
-      fullPath: '/clients'
-      preLoaderRoute: typeof AuthenticatedClientsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/(errors)/503': {
-      id: '/(errors)/503'
-      path: '/503'
-      fullPath: '/503'
-      preLoaderRoute: typeof errors503RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/500': {
-      id: '/(errors)/500'
-      path: '/500'
-      fullPath: '/500'
-      preLoaderRoute: typeof errors500RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/429': {
-      id: '/(errors)/429'
-      path: '/429'
-      fullPath: '/429'
-      preLoaderRoute: typeof errors429RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/404': {
-      id: '/(errors)/404'
-      path: '/404'
-      fullPath: '/404'
-      preLoaderRoute: typeof errors404RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/403': {
-      id: '/(errors)/403'
-      path: '/403'
-      fullPath: '/403'
-      preLoaderRoute: typeof errors403RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/401': {
-      id: '/(errors)/401'
-      path: '/401'
-      fullPath: '/401'
-      preLoaderRoute: typeof errors401RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(errors)/400': {
-      id: '/(errors)/400'
-      path: '/400'
-      fullPath: '/400'
-      preLoaderRoute: typeof errors400RouteImport
+    '/offline': {
+      id: '/offline'
+      path: '/offline'
+      fullPath: '/offline'
+      preLoaderRoute: typeof OfflineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(auth)/login': {
@@ -447,39 +356,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/reminders/push-subscription': {
-      id: '/api/reminders/push-subscription'
-      path: '/api/reminders/push-subscription'
-      fullPath: '/api/reminders/push-subscription'
-      preLoaderRoute: typeof ApiRemindersPushSubscriptionRouteImport
+    '/(errors)/400': {
+      id: '/(errors)/400'
+      path: '/400'
+      fullPath: '/400'
+      preLoaderRoute: typeof errors400RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/reminders/push': {
-      id: '/api/reminders/push'
-      path: '/api/reminders/push'
-      fullPath: '/api/reminders/push'
-      preLoaderRoute: typeof ApiRemindersPushRouteImport
+    '/(errors)/401': {
+      id: '/(errors)/401'
+      path: '/401'
+      fullPath: '/401'
+      preLoaderRoute: typeof errors401RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
+    '/(errors)/403': {
+      id: '/(errors)/403'
+      path: '/403'
+      fullPath: '/403'
+      preLoaderRoute: typeof errors403RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/tours_/$tourId': {
-      id: '/_authenticated/tours_/$tourId'
-      path: '/tours/$tourId'
-      fullPath: '/tours/$tourId'
-      preLoaderRoute: typeof AuthenticatedToursTourIdRouteImport
+    '/(errors)/404': {
+      id: '/(errors)/404'
+      path: '/404'
+      fullPath: '/404'
+      preLoaderRoute: typeof errors404RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/429': {
+      id: '/(errors)/429'
+      path: '/429'
+      fullPath: '/429'
+      preLoaderRoute: typeof errors429RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/500': {
+      id: '/(errors)/500'
+      path: '/500'
+      fullPath: '/500'
+      preLoaderRoute: typeof errors500RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(errors)/503': {
+      id: '/(errors)/503'
+      path: '/503'
+      fullPath: '/503'
+      preLoaderRoute: typeof errors503RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/': {
+      id: '/_authenticated/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/errors/$error': {
-      id: '/_authenticated/errors/$error'
-      path: '/errors/$error'
-      fullPath: '/errors/$error'
-      preLoaderRoute: typeof AuthenticatedErrorsErrorRouteImport
+    '/_authenticated/clients': {
+      id: '/_authenticated/clients'
+      path: '/clients'
+      fullPath: '/clients'
+      preLoaderRoute: typeof AuthenticatedClientsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/itineraries': {
+      id: '/_authenticated/itineraries'
+      path: '/itineraries'
+      fullPath: '/itineraries'
+      preLoaderRoute: typeof AuthenticatedItinerariesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reminders': {
+      id: '/_authenticated/reminders'
+      path: '/reminders'
+      fullPath: '/reminders'
+      preLoaderRoute: typeof AuthenticatedRemindersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tours': {
+      id: '/_authenticated/tours'
+      path: '/tours'
+      fullPath: '/tours'
+      preLoaderRoute: typeof AuthenticatedToursRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/clients_/$clientId': {
@@ -489,18 +454,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedClientsClientIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/bookings_/$attendeeId/vouchers': {
-      id: '/_authenticated/bookings_/$attendeeId/vouchers'
-      path: '/bookings/$attendeeId/vouchers'
-      fullPath: '/bookings/$attendeeId/vouchers'
-      preLoaderRoute: typeof AuthenticatedBookingsAttendeeIdVouchersRouteImport
+    '/_authenticated/errors/$error': {
+      id: '/_authenticated/errors/$error'
+      path: '/errors/$error'
+      fullPath: '/errors/$error'
+      preLoaderRoute: typeof AuthenticatedErrorsErrorRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tours_/$tourId': {
+      id: '/_authenticated/tours_/$tourId'
+      path: '/tours/$tourId'
+      fullPath: '/tours/$tourId'
+      preLoaderRoute: typeof AuthenticatedToursTourIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/reminders/push': {
+      id: '/api/reminders/push'
+      path: '/api/reminders/push'
+      fullPath: '/api/reminders/push'
+      preLoaderRoute: typeof ApiRemindersPushRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/reminders/push-subscription': {
+      id: '/api/reminders/push-subscription'
+      path: '/api/reminders/push-subscription'
+      fullPath: '/api/reminders/push-subscription'
+      preLoaderRoute: typeof ApiRemindersPushSubscriptionRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/bookings_/$attendeeId/receipts': {
       id: '/_authenticated/bookings_/$attendeeId/receipts'
       path: '/bookings/$attendeeId/receipts'
       fullPath: '/bookings/$attendeeId/receipts'
       preLoaderRoute: typeof AuthenticatedBookingsAttendeeIdReceiptsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/bookings_/$attendeeId/vouchers': {
+      id: '/_authenticated/bookings_/$attendeeId/vouchers'
+      path: '/bookings/$attendeeId/vouchers'
+      fullPath: '/bookings/$attendeeId/vouchers'
+      preLoaderRoute: typeof AuthenticatedBookingsAttendeeIdVouchersRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
   }

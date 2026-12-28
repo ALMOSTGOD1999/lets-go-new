@@ -15,7 +15,7 @@ const attendeeSchema = z.object({ attendeeId: z.number().int().positive() });
 const receiptTotalSql = sql<number>`coalesce((select sum(${receipts.amount}) from ${receipts} where ${receipts.attendeeId} = ${tourAttendees.id}), 0)::double precision`;
 
 export const getBookingContext = createServerFn({ method: "GET" })
-  .inputValidator(attendeeSchema)
+  .validator(attendeeSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [row] = await db
@@ -56,7 +56,7 @@ export const getBookingContext = createServerFn({ method: "GET" })
   });
 
 export const listVouchers = createServerFn({ method: "GET" })
-  .inputValidator(attendeeSchema)
+  .validator(attendeeSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     return db
@@ -67,7 +67,7 @@ export const listVouchers = createServerFn({ method: "GET" })
   });
 
 export const listReceipts = createServerFn({ method: "GET" })
-  .inputValidator(attendeeSchema)
+  .validator(attendeeSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const rows = await db
@@ -82,7 +82,7 @@ export const listReceipts = createServerFn({ method: "GET" })
   });
 
 export const createReceipt = createServerFn({ method: "POST" })
-  .inputValidator(receiptFormSchema)
+  .validator(receiptFormSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [row] = await db
@@ -100,7 +100,7 @@ export const createReceipt = createServerFn({ method: "POST" })
   });
 
 export const updateReceipt = createServerFn({ method: "POST" })
-  .inputValidator(receiptFormSchema.extend({ id: z.number().int().positive() }))
+  .validator(receiptFormSchema.extend({ id: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [row] = await db
@@ -119,7 +119,7 @@ export const updateReceipt = createServerFn({ method: "POST" })
   });
 
 export const deleteReceipt = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ id: z.number().int().positive() }))
+  .validator(z.object({ id: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db.delete(receipts).where(eq(receipts.id, data.id));
@@ -127,7 +127,7 @@ export const deleteReceipt = createServerFn({ method: "POST" })
   });
 
 export const createVoucher = createServerFn({ method: "POST" })
-  .inputValidator(voucherFormSchema)
+  .validator(voucherFormSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const bookingId =
@@ -159,7 +159,7 @@ export const createVoucher = createServerFn({ method: "POST" })
   });
 
 export const updateVoucher = createServerFn({ method: "POST" })
-  .inputValidator(
+  .validator(
     voucherBaseSchema
       .extend({ id: z.number().int().positive() })
       .refine(
@@ -200,7 +200,7 @@ export const updateVoucher = createServerFn({ method: "POST" })
   });
 
 export const deleteVoucher = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ id: z.number().int().positive() }))
+  .validator(z.object({ id: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db.delete(vouchers).where(eq(vouchers.id, data.id));

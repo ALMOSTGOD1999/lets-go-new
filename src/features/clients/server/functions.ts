@@ -60,7 +60,7 @@ const sortColumns = {
 };
 
 export const listClients = createServerFn({ method: "GET" })
-  .inputValidator(listClientsInputSchema)
+  .validator(listClientsInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const where = buildClientWhere(data.search);
@@ -92,7 +92,7 @@ export const listClients = createServerFn({ method: "GET" })
   });
 
 export const createClient = createServerFn({ method: "POST" })
-  .inputValidator(createClientInputSchema)
+  .validator(createClientInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const now = new Date();
@@ -168,7 +168,7 @@ export const createClient = createServerFn({ method: "POST" })
   });
 
 export const sendClientEmailCampaign = createServerFn({ method: "POST" })
-  .inputValidator(clientEmailFormSchema)
+  .validator(clientEmailFormSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const recipients = await resolveCampaignRecipients(db, data);
@@ -206,7 +206,7 @@ export const sendClientEmailCampaign = createServerFn({ method: "POST" })
   });
 
 export const updateClient = createServerFn({ method: "POST" })
-  .inputValidator(updateClientInputSchema)
+  .validator(updateClientInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const email = data.email.trim().toLowerCase();
@@ -255,7 +255,7 @@ export const updateClient = createServerFn({ method: "POST" })
   });
 
 export const deleteClient = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ id: z.number().int().positive() }))
+  .validator(z.object({ id: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db

@@ -29,7 +29,7 @@ const selectTourAttendeeColumns = {
 const receiptTotalSql = sql<number>`coalesce((select sum(${receipts.amount}) from ${receipts} where ${receipts.attendeeId} = ${tourAttendees.id}), 0)::double precision`;
 
 export const getTourById = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ id: z.number().int().positive() }))
+  .validator(z.object({ id: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [tour] = await db
@@ -51,7 +51,7 @@ export const getTourById = createServerFn({ method: "GET" })
   });
 
 export const listTourAttendees = createServerFn({ method: "GET" })
-  .inputValidator(z.object({ tourId: z.number().int().positive() }))
+  .validator(z.object({ tourId: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const rows = await db
@@ -77,7 +77,7 @@ export const listTourAttendees = createServerFn({ method: "GET" })
   });
 
 export const createTourAttendee = createServerFn({ method: "POST" })
-  .inputValidator(createTourAttendeeInputSchema)
+  .validator(createTourAttendeeInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [tour] = await db
@@ -125,7 +125,7 @@ export const createTourAttendee = createServerFn({ method: "POST" })
   });
 
 export const updateTourAttendee = createServerFn({ method: "POST" })
-  .inputValidator(updateTourAttendeeInputSchema)
+  .validator(updateTourAttendeeInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const { id, ...values } = data;

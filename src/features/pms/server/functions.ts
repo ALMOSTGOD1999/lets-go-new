@@ -58,7 +58,7 @@ export const listDestinations = createServerFn({ method: "GET" }).handler(
 );
 
 export const createDestination = createServerFn({ method: "POST" })
-  .inputValidator(createDestinationInputSchema)
+  .validator(createDestinationInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const now = new Date();
@@ -75,7 +75,7 @@ export const createDestination = createServerFn({ method: "POST" })
   });
 
 export const updateDestination = createServerFn({ method: "POST" })
-  .inputValidator(updateDestinationInputSchema)
+  .validator(updateDestinationInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [updated] = await db
@@ -92,7 +92,7 @@ export const updateDestination = createServerFn({ method: "POST" })
   });
 
 export const deleteDestination = createServerFn({ method: "POST" })
-  .inputValidator(idParamSchema)
+  .validator(idParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db.delete(destinations).where(eq(destinations.id, data.id));
@@ -109,7 +109,7 @@ export const listCustomers = createServerFn({ method: "GET" }).handler(
 );
 
 export const createCustomer = createServerFn({ method: "POST" })
-  .inputValidator(createCustomerInputSchema)
+  .validator(createCustomerInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const now = new Date();
@@ -128,7 +128,7 @@ export const createCustomer = createServerFn({ method: "POST" })
   });
 
 export const updateCustomer = createServerFn({ method: "POST" })
-  .inputValidator(updateCustomerInputSchema)
+  .validator(updateCustomerInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [updated] = await db
@@ -147,7 +147,7 @@ export const updateCustomer = createServerFn({ method: "POST" })
   });
 
 export const deleteCustomer = createServerFn({ method: "POST" })
-  .inputValidator(idParamSchema)
+  .validator(idParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db.delete(customers).where(eq(customers.id, data.id));
@@ -164,7 +164,7 @@ export const listRoomTypes = createServerFn({ method: "GET" }).handler(
 );
 
 export const listRoomTypesByItinerary = createServerFn({ method: "GET" })
-  .inputValidator(itineraryParamSchema)
+  .validator(itineraryParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     return db
@@ -175,7 +175,7 @@ export const listRoomTypesByItinerary = createServerFn({ method: "GET" })
   });
 
 export const createRoomType = createServerFn({ method: "POST" })
-  .inputValidator(createRoomTypeInputSchema)
+  .validator(createRoomTypeInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const now = new Date();
@@ -195,7 +195,7 @@ export const createRoomType = createServerFn({ method: "POST" })
   });
 
 export const updateRoomType = createServerFn({ method: "POST" })
-  .inputValidator(updateRoomTypeInputSchema)
+  .validator(updateRoomTypeInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [updated] = await db
@@ -215,7 +215,7 @@ export const updateRoomType = createServerFn({ method: "POST" })
   });
 
 export const deleteRoomType = createServerFn({ method: "POST" })
-  .inputValidator(idParamSchema)
+  .validator(idParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db.delete(roomTypes).where(eq(roomTypes.id, data.id));
@@ -232,7 +232,7 @@ export const listQuotations = createServerFn({ method: "GET" }).handler(
 );
 
 export const getQuotation = createServerFn({ method: "GET" })
-  .inputValidator(idParamSchema)
+  .validator(idParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const rows = await db
@@ -245,7 +245,7 @@ export const getQuotation = createServerFn({ method: "GET" })
   });
 
 export const createQuotation = createServerFn({ method: "POST" })
-  .inputValidator(createQuotationInputSchema)
+  .validator(createQuotationInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const now = new Date();
@@ -267,7 +267,7 @@ export const createQuotation = createServerFn({ method: "POST" })
   });
 
 export const updateQuotation = createServerFn({ method: "POST" })
-  .inputValidator(updateQuotationInputSchema)
+  .validator(updateQuotationInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [updated] = await db
@@ -289,7 +289,7 @@ export const updateQuotation = createServerFn({ method: "POST" })
   });
 
 export const deleteQuotation = createServerFn({ method: "POST" })
-  .inputValidator(idParamSchema)
+  .validator(idParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db.delete(quotations).where(eq(quotations.id, data.id));
@@ -299,7 +299,7 @@ export const deleteQuotation = createServerFn({ method: "POST" })
 // ─── Quotation Features ────────────────────────────────────────────
 
 export const listQuotationFeatures = createServerFn({ method: "GET" })
-  .inputValidator(quotationParamSchema)
+  .validator(quotationParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     return db
@@ -310,7 +310,7 @@ export const listQuotationFeatures = createServerFn({ method: "GET" })
   });
 
 export const createQuotationFeature = createServerFn({ method: "POST" })
-  .inputValidator(createQuotationFeatureInputSchema)
+  .validator(createQuotationFeatureInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const now = new Date();
@@ -328,7 +328,7 @@ export const createQuotationFeature = createServerFn({ method: "POST" })
   });
 
 export const updateQuotationFeature = createServerFn({ method: "POST" })
-  .inputValidator(updateQuotationFeatureInputSchema)
+  .validator(updateQuotationFeatureInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [updated] = await db
@@ -345,7 +345,7 @@ export const updateQuotationFeature = createServerFn({ method: "POST" })
   });
 
 export const deleteQuotationFeature = createServerFn({ method: "POST" })
-  .inputValidator(idParamSchema)
+  .validator(idParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db.delete(quotationFeatures).where(eq(quotationFeatures.id, data.id));
@@ -355,7 +355,7 @@ export const deleteQuotationFeature = createServerFn({ method: "POST" })
 // ─── Do & Don'ts ──────────────────────────────────────────────────
 
 export const listDoAndDonts = createServerFn({ method: "GET" })
-  .inputValidator(destinationFilterSchema)
+  .validator(destinationFilterSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const query = db.select().from(doAndDonts);
@@ -366,7 +366,7 @@ export const listDoAndDonts = createServerFn({ method: "GET" })
   });
 
 export const createDoAndDont = createServerFn({ method: "POST" })
-  .inputValidator(createDoAndDontInputSchema)
+  .validator(createDoAndDontInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const now = new Date();
@@ -384,7 +384,7 @@ export const createDoAndDont = createServerFn({ method: "POST" })
   });
 
 export const updateDoAndDont = createServerFn({ method: "POST" })
-  .inputValidator(updateDoAndDontInputSchema)
+  .validator(updateDoAndDontInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [updated] = await db
@@ -401,7 +401,7 @@ export const updateDoAndDont = createServerFn({ method: "POST" })
   });
 
 export const deleteDoAndDont = createServerFn({ method: "POST" })
-  .inputValidator(idParamSchema)
+  .validator(idParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db.delete(doAndDonts).where(eq(doAndDonts.id, data.id));
@@ -418,7 +418,7 @@ export const listEmailTemplates = createServerFn({ method: "GET" }).handler(
 );
 
 export const createEmailTemplate = createServerFn({ method: "POST" })
-  .inputValidator(createEmailTemplateInputSchema)
+  .validator(createEmailTemplateInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const now = new Date();
@@ -437,7 +437,7 @@ export const createEmailTemplate = createServerFn({ method: "POST" })
   });
 
 export const updateEmailTemplate = createServerFn({ method: "POST" })
-  .inputValidator(updateEmailTemplateInputSchema)
+  .validator(updateEmailTemplateInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [updated] = await db
@@ -456,7 +456,7 @@ export const updateEmailTemplate = createServerFn({ method: "POST" })
   });
 
 export const deleteEmailTemplate = createServerFn({ method: "POST" })
-  .inputValidator(idParamSchema)
+  .validator(idParamSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db.delete(emailTemplates).where(eq(emailTemplates.id, data.id));

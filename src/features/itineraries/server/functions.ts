@@ -28,7 +28,7 @@ const sortColumns = {
 };
 
 export const listItineraries = createServerFn({ method: "GET" })
-  .inputValidator(listItinerariesInputSchema)
+  .validator(listItinerariesInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const search = data.search.trim();
@@ -76,7 +76,7 @@ export const listItineraries = createServerFn({ method: "GET" })
   });
 
 export const createItinerary = createServerFn({ method: "POST" })
-  .inputValidator(createItineraryInputSchema)
+  .validator(createItineraryInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const now = new Date();
@@ -100,7 +100,7 @@ export const createItinerary = createServerFn({ method: "POST" })
   });
 
 export const updateItinerary = createServerFn({ method: "POST" })
-  .inputValidator(updateItineraryInputSchema)
+  .validator(updateItineraryInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
 
@@ -127,7 +127,7 @@ export const updateItinerary = createServerFn({ method: "POST" })
   });
 
 export const deleteItinerary = createServerFn({ method: "POST" })
-  .inputValidator(updateItineraryInputSchema.pick({ id: true }))
+  .validator(updateItineraryInputSchema.pick({ id: true }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
 

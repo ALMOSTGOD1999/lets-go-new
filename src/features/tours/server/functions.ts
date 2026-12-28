@@ -32,7 +32,7 @@ const sortColumns = {
 };
 
 export const listTours = createServerFn({ method: "GET" })
-  .inputValidator(listToursInputSchema)
+  .validator(listToursInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const search = data.search.trim();
@@ -79,7 +79,7 @@ export const listTours = createServerFn({ method: "GET" })
   });
 
 export const createTour = createServerFn({ method: "POST" })
-  .inputValidator(createTourInputSchema)
+  .validator(createTourInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [createdTour] = await db
@@ -91,7 +91,7 @@ export const createTour = createServerFn({ method: "POST" })
   });
 
 export const updateTour = createServerFn({ method: "POST" })
-  .inputValidator(updateTourInputSchema)
+  .validator(updateTourInputSchema)
   .handler(async ({ data }) => {
     const db = await getServerDb();
     const [updatedTour] = await db
@@ -108,7 +108,7 @@ export const updateTour = createServerFn({ method: "POST" })
   });
 
 export const deleteTour = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ id: z.number().int().positive() }))
+  .validator(z.object({ id: z.number().int().positive() }))
   .handler(async ({ data }) => {
     const db = await getServerDb();
     await db
